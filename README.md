@@ -14,8 +14,8 @@ A Kanban-style study planner built with React.
 - Tasks are saved in localStorage and stay after a refresh.
 
 ### How to Open and Test
-1. Unzip the folder. Keep `itecA2.html` and `app.js` together.
-2. Open `itecA2.html` in Chrome, Edge, or Firefox. You need an internet connection to load React.
+1. Unzip the folder. Keep `index.html` and `app.js` together.
+2. Open `index.html` in Chrome, Edge, or Firefox. You need an internet connection to load React.
 3. Add a task, move it between columns, edit its title, and delete it.
 4. Refresh the page to check that the tasks are still there.
 
