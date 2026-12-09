@@ -1,6 +1,8 @@
 ## 1. ITEC 3020 A2 
-221928585 Seul (Ashley) Lee
-220762274 Parsa Hosseinpouriantaheri
+- Seul (Ashley) Lee
+  - 221928585
+- Parsa Hosseinpouriantaheri
+  - 220762274
 
 ## 2. Theme and Design
 
