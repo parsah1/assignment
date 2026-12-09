@@ -1,19 +1,22 @@
+//react tools for the webpage
 const { useState, useEffect } = React;
 const h = React.createElement;
 
-const STORAGE_KEY = "kanban-study-planner-tasks";
-
+//storage to save the tasks in the browser
+const STORAGE_KEY = "penandpaper-study-planner-tasks";
+// three colimns tasks can be moved between
 const COLUMNS = [
   { id: "todo", label: "To Do" },
   { id: "in-progress", label: "In Progress" },
   { id: "done", label: "Done" }
 ];
 
+//the starting task that gets pre written
 const INITIAL_TASKS = [
   {
     id: "task-1",
     title: "ITEC3020 Final",
-    description: "Review all notes and slides.",
+    description: "Review notes and slides (note: Theres a lot of them.)",
     status: "todo"
   }
 ];
@@ -29,18 +32,20 @@ function loadTasks() {
   }
 }
 
-// Component 1: Individual Task Card
+// the individual task cards
 function TaskCard({ task, onEditTitle, onMoveTask, onDeleteTask }) {
   const [isEditing, setIsEditing] = useState(false);
   const [draftTitle, setDraftTitle] = useState(task.title);
 
-  const selectId = "move-" + task.id;
+  const moveId = "move-" + task.id;
   const editInputId = "edit-" + task.id;
 
   function handleStartEdit() {
     setDraftTitle(task.title);
     setIsEditing(true);
   }
+
+//saves the new task title if its not empty
 
   function handleSave(event) {
     event.preventDefault();
@@ -50,6 +55,7 @@ function TaskCard({ task, onEditTitle, onMoveTask, onDeleteTask }) {
     setIsEditing(false);
   }
 
+//cancels editing and keeps the old title
   function handleCancel() {
     setDraftTitle(task.title);
     setIsEditing(false);
@@ -58,7 +64,7 @@ function TaskCard({ task, onEditTitle, onMoveTask, onDeleteTask }) {
   return h(
     "article",
     null,
-    // Either show the inline edit form OR the task title
+    // shows the edit form or the task title
     isEditing
       ? h(
           "form",
@@ -80,24 +86,31 @@ function TaskCard({ task, onEditTitle, onMoveTask, onDeleteTask }) {
         )
       : h("h3", null, task.title),
 
-    // Show description only if provided
+    // show the description if one was given
     task.description ? h("p", null, task.description) : null,
 
-    // Move dropdown
-    h("label", { htmlFor: selectId }, "Move to"),
+    // radio buttons to move the task
     h(
-      "select",
-      {
-        id: selectId,
-        value: task.status,
-        onChange: event => onMoveTask(task.id, event.target.value)
-      },
+      "div",
+      { className: "move-task", role: "group", "aria-labelledby": moveId },
+      h("span", { id: moveId }, "Move to:"),
       COLUMNS.map(col =>
-        h("option", { key: col.id, value: col.id }, col.label)
+        h(
+          "label",
+          { key: col.id },
+          h("input", {
+            type: "radio",
+            name: moveId,
+            value: col.id,
+            checked: task.status === col.id,
+            onChange: event => onMoveTask(task.id, event.target.value)
+          }),
+          col.label
+        )
       )
     ),
 
-    // Card action buttons
+    // card action (delete and edit) buttons
     h(
       "div",
       null,
@@ -113,7 +126,7 @@ function TaskCard({ task, onEditTitle, onMoveTask, onDeleteTask }) {
   );
 }
 
-// Component 2: One Kanban Column
+// one of the task columns
 function TaskColumn({ column, tasks, onEditTitle, onMoveTask, onDeleteTask }) {
   return h(
     "section",
@@ -133,17 +146,23 @@ function TaskColumn({ column, tasks, onEditTitle, onMoveTask, onDeleteTask }) {
   );
 }
 
-// Component 3: Main Application
+// the main app
 function App() {
+  // keeps track of tasks and their texts in the form
   const [tasks, setTasks] = useState(loadTasks);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
-  // Save to localStorage whenever tasks changes
+  // saves tasks in the browser when the list changes
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    } catch (error) {
+      console.warn("Could not save study planner tasks.", error);
+    }
   }, [tasks]);
 
+  //adds a task to in the to do column/section
   function handleAddTask(event) {
     event.preventDefault();
     const trimmedTitle = title.trim();
@@ -160,7 +179,7 @@ function App() {
     setTitle("");
     setDescription("");
   }
-
+  //edits the title of a task
   function handleEditTitle(taskId, newTitle) {
     setTasks(prev =>
       prev.map(task =>
@@ -168,7 +187,7 @@ function App() {
       )
     );
   }
-
+  //moves a task to another column/section
   function handleMoveTask(taskId, newStatus) {
     setTasks(prev =>
       prev.map(task =>
@@ -176,7 +195,7 @@ function App() {
       )
     );
   }
-
+  //deletes a task from the tasks
   function handleDeleteTask(taskId) {
     setTasks(prev => prev.filter(task => task.id !== taskId));
   }
@@ -184,15 +203,16 @@ function App() {
   return h(
     "div",
     null,
-    // Header & Total Count
+    // the title and total number for the tasks
     h(
       "header",
       null,
-      h("h1", null, "Kanban Style Study Planner"),
+      h("h1", null, "Pen&Paper To Do List"),
       h("p", null, "Total tasks: ", h("span", null, tasks.length))
     ),
 
-    // Add Task Form
+    // form for adding a task
+
     h(
       "form",
       { onSubmit: handleAddTask },
@@ -224,7 +244,7 @@ function App() {
       h("button", { type: "submit" }, "+ Add task")
     ),
 
-    // Three Fixed Columns
+    // the three task columns/sections
     h(
       "main",
       null,
@@ -242,6 +262,7 @@ function App() {
     )
   );
 }
-
+//shows the app on the webpage
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(h(App));
+

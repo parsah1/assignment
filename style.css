@@ -1,0 +1,170 @@
+/* makes padding and borders fit inside the size of the elements */
+* {
+    box-sizing: border-box;
+}
+/* background color for the background, text color and the font that was imported in the html file */
+body {
+    margin: 0;
+    background: #f0eee2;
+    color: #222b26;
+    font: 1rem/1.5 "Crimson Text", Georgia, serif;
+}
+
+#root {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 2rem;
+}
+/* this is the layout for the title and task count because theyre in the header*/
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+header span {
+  font-weight: 700;
+}
+
+/* removes the extra space around headings (h1, h2, h3) and paragraphs */
+h1, h2, h3, p {
+    margin:0;
+}
+/* layout for the form that adds tasks */
+#root > div > form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+/* the text above the form text inputs */
+label, .move-task > span {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+form label {
+    display: block;
+    margin-bottom:0.25rem;
+}
+/* style for the inputs, dropdowns, buttons */
+input, select, button {
+  min-height: 2.5rem;
+  max-width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #859e91;
+  border-radius: 0.2rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+input {
+    width: 100%;
+
+}
+button {
+    cursor: pointer;
+}
+
+/*makes the border black when hovered over */
+button:hover {
+  border-color: #000000;
+}
+
+
+#root > div > form > button {
+  background: #c3d0a8;
+  font-weight: 600;
+}
+
+/* task columns and cards */
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+main h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.2rem;
+}
+main h2 span {
+  padding: 0.12rem 0.5rem;
+  border-radius: 0.2rem;
+  background: #99ac73;
+  font-size: 0.9rem;
+}
+
+/*how the task cards look */
+article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #859e91;
+  border-radius: 0.5rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+article > h3, article > p, article > form {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+article > h3 {
+  font-size: 1.1rem;
+}
+
+article > div, article form > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* radio buttons for moving a task */
+article > .move-task {
+  flex: 0 0 100%;
+  align-items: center;
+}
+
+.move-task label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.move-task input[type="radio"] {
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+article form > div {
+  margin-top: 0.5rem;
+}
+/*makes the delete button pink-ish (pastel pink) it was originally green but there was too much green */
+article > div > button:last-child {
+  background: #f9c7d4;
+}
+
+/* the view on a tablet*/
+@media (max-width: 56.25rem) {
+  #root { padding: 1.25rem; }
+  main { gap: 0.75rem; }
+  article { padding: 0.75rem; }
+}
+
+/* the view on a phone*/
+@media (max-width: 43.75rem) {
+  #root { padding: 1rem; }
+  main { grid-template-columns: 1fr; }
+  #root > div > form { grid-template-columns: 1fr; }
+}
