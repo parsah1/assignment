@@ -1,16 +1,13 @@
-## 1. Group members:
-- Seul (Ashley) Lee
-    - 221928585
-- Parsa Hosseinpouriantaheri
-    - 220762274 
-
+## 1. ITEC 3020 A2 
+221928585 Seul (Ashley) Lee
+220762274 Parsa Hosseinpouriantaheri
 
 ## 2. Theme and Design
 
 We chose the Student study planner theme. We settled on using an earthy pastel color palette for the webpage. We used an earthy cream background and the Crimson Text font to give the webpage (Pen&Paper) the feel of a paper planner.
 We used white task cards to make them stand out from the background. 
 
-We went for pastel green to highlight the Add Task button and the column counts to highlight the nature-inspired direction we were going for. 
+We went for pastel green to highlight the Add Task button and the column counts, and the total count to highlight the nature-inspired direction we were going for. 
 The pastel pink makes the Delete button easy to spot without being too harsh on the eyes when next to the other colors.
 
 The columns for To Do, In Progress, and Done sit side by side in an desktop environment and are vertical on smaller screens to keep the cards and their controls easy to read and use.

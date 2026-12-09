@@ -15,7 +15,7 @@ body {
     margin: 0 auto;
     padding: 2rem;
 }
-/* this is the layout for the title and task count because theyre in the header*/
+/* this is the layout for the title and task count, theyre in the header*/
 header {
   display: flex;
   flex-wrap: wrap;
@@ -26,6 +26,13 @@ header {
 }
 header span {
   font-weight: 700;
+}
+
+header > p {
+  background: #99ac73;
+  border-radius: 0.2rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 1.15rem;
 }
 
 /* removes the extra space around headings (h1, h2, h3) and paragraphs */
@@ -108,7 +115,7 @@ article {
   margin-bottom: 0.75rem;
   padding: 1rem;
   border: 1px solid #859e91;
-  border-radius: 0.5rem;
+  border-radius: 0.3rem;
   background: #fff;
   overflow-wrap: anywhere;
 }
