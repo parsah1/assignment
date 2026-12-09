@@ -16,7 +16,7 @@ const INITIAL_TASKS = [
   {
     id: "task-1",
     title: "ITEC3020 Final",
-    description: "Review notes and slides (note: Theres a lot of them.)",
+    description: "Review notes and slides",
     status: "todo"
   }
 ];

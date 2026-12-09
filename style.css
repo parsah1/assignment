@@ -49,7 +49,7 @@ form label {
     display: block;
     margin-bottom:0.25rem;
 }
-/* style for the inputs, dropdowns, buttons */
+/* style for the inputs and buttons */
 input, select, button {
   min-height: 2.5rem;
   max-width: 100%;
