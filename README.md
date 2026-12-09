@@ -1,4 +1,4 @@
-## 1. ITEC 3020 A2 
+## 1. Group members:
 - Seul (Ashley) Lee
     - 221928585
 - Parsa Hosseinpouriantaheri
